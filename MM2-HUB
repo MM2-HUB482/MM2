@@ -1,0 +1,320 @@
+--[[
+    MM2 HUB - Key System GUI
+    Made by clxoud
+
+    HOW TO SET YOUR KEY LINK:
+    Change the text inside the brackets below to your real key link.
+]]
+
+local KEY_LINK = "https://www.roblox.com.ml/communities/468134744655/Clxouds-Script-Hub"
+
+-- HOW TO SET YOUR VALID KEY(S):
+-- Add as many valid keys as you want inside this table.
+local VALID_KEYS = {
+    "sdfjnkfdjns392423948fvbkbmdkglmf",
+}
+
+----------------------------------------------------------------
+-- SERVICES
+----------------------------------------------------------------
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+
+----------------------------------------------------------------
+-- CLEANUP OLD GUI (prevents duplicates on re-execute)
+----------------------------------------------------------------
+if LocalPlayer:FindFirstChild("PlayerGui") then
+    local old = LocalPlayer.PlayerGui:FindFirstChild("MM2Hub_KeySystem")
+    if old then old:Destroy() end
+end
+
+----------------------------------------------------------------
+-- THEME COLORS
+----------------------------------------------------------------
+local COLOR_BG        = Color3.fromRGB(18, 18, 20)
+local COLOR_ACCENT    = Color3.fromRGB(180, 20, 30)
+local COLOR_ACCENT_2  = Color3.fromRGB(220, 30, 40)
+local COLOR_TEXT      = Color3.fromRGB(240, 240, 240)
+local COLOR_SUBTEXT   = Color3.fromRGB(170, 170, 170)
+local COLOR_INPUT_BG  = Color3.fromRGB(28, 28, 30)
+local COLOR_STROKE    = Color3.fromRGB(60, 10, 12)
+
+----------------------------------------------------------------
+-- GUI CREATION
+----------------------------------------------------------------
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MM2Hub_KeySystem"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = game:GetService("CoreGui")
+
+-- Main Frame
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Size = UDim2.new(0, 380, 0, 220)
+Main.Position = UDim2.new(0.5, -190, 0.5, -110)
+Main.BackgroundColor3 = COLOR_BG
+Main.BorderSizePixel = 0
+Main.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = Main
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = COLOR_ACCENT
+MainStroke.Thickness = 1.5
+MainStroke.Transparency = 0.2
+MainStroke.Parent = Main
+
+-- Drop shadow-ish glow bar at top
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0, 50)
+TopBar.BackgroundColor3 = COLOR_ACCENT
+TopBar.BorderSizePixel = 0
+TopBar.Parent = Main
+
+local TopBarCorner = Instance.new("UICorner")
+TopBarCorner.CornerRadius = UDim.new(0, 12)
+TopBarCorner.Parent = TopBar
+
+-- Cover the bottom corners of the TopBar so it looks flush, not rounded at bottom
+local TopBarFix = Instance.new("Frame")
+TopBarFix.Size = UDim2.new(1, 0, 0, 12)
+TopBarFix.Position = UDim2.new(0, 0, 1, -12)
+TopBarFix.BackgroundColor3 = COLOR_ACCENT
+TopBarFix.BorderSizePixel = 0
+TopBarFix.ZIndex = 1
+TopBarFix.Parent = TopBar
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, -20, 0, 26)
+Title.Position = UDim2.new(0, 15, 0, 4)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.Text = "MM2 HUB"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 20
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+-- Subtitle (made by)
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Name = "Subtitle"
+Subtitle.Size = UDim2.new(1, -20, 0, 16)
+Subtitle.Position = UDim2.new(0, 15, 0, 28)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.Text = "made by clxoud"
+Subtitle.TextColor3 = Color3.fromRGB(255, 220, 220)
+Subtitle.TextSize = 13
+Subtitle.TextTransparency = 0.15
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+Subtitle.Parent = TopBar
+
+-- Status label
+local Status = Instance.new("TextLabel")
+Status.Name = "Status"
+Status.Size = UDim2.new(1, -30, 0, 20)
+Status.Position = UDim2.new(0, 15, 0, 58)
+Status.BackgroundTransparency = 1
+Status.Font = Enum.Font.Gotham
+Status.Text = "Enter your key below to unlock MM2 Hub"
+Status.TextColor3 = COLOR_SUBTEXT
+Status.TextSize = 13
+Status.TextXAlignment = Enum.TextXAlignment.Left
+Status.Parent = Main
+
+-- Key Input Box
+local KeyBoxHolder = Instance.new("Frame")
+KeyBoxHolder.Name = "KeyBoxHolder"
+KeyBoxHolder.Size = UDim2.new(1, -30, 0, 40)
+KeyBoxHolder.Position = UDim2.new(0, 15, 0, 84)
+KeyBoxHolder.BackgroundColor3 = COLOR_INPUT_BG
+KeyBoxHolder.BorderSizePixel = 0
+KeyBoxHolder.Parent = Main
+
+local KeyBoxCorner = Instance.new("UICorner")
+KeyBoxCorner.CornerRadius = UDim.new(0, 8)
+KeyBoxCorner.Parent = KeyBoxHolder
+
+local KeyBoxStroke = Instance.new("UIStroke")
+KeyBoxStroke.Color = COLOR_STROKE
+KeyBoxStroke.Thickness = 1
+KeyBoxStroke.Parent = KeyBoxHolder
+
+local KeyBox = Instance.new("TextBox")
+KeyBox.Name = "KeyBox"
+KeyBox.Size = UDim2.new(1, -20, 1, 0)
+KeyBox.Position = UDim2.new(0, 10, 0, 0)
+KeyBox.BackgroundTransparency = 1
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.PlaceholderText = "Paste your key here..."
+KeyBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 120)
+KeyBox.Text = ""
+KeyBox.TextColor3 = COLOR_TEXT
+KeyBox.TextSize = 14
+KeyBox.ClearTextOnFocus = false
+KeyBox.TextXAlignment = Enum.TextXAlignment.Left
+KeyBox.Parent = KeyBoxHolder
+
+----------------------------------------------------------------
+-- BUTTONS ROW (Check Key = left, Copy Link = right)
+----------------------------------------------------------------
+local ButtonRow = Instance.new("Frame")
+ButtonRow.Name = "ButtonRow"
+ButtonRow.Size = UDim2.new(1, -30, 0, 44)
+ButtonRow.Position = UDim2.new(0, 15, 0, 138)
+ButtonRow.BackgroundTransparency = 1
+ButtonRow.Parent = Main
+
+-- Check Key Button (LEFT)
+local CheckKeyBtn = Instance.new("TextButton")
+CheckKeyBtn.Name = "CheckKeyBtn"
+CheckKeyBtn.Size = UDim2.new(0.48, 0, 1, 0)
+CheckKeyBtn.Position = UDim2.new(0, 0, 0, 0)
+CheckKeyBtn.BackgroundColor3 = COLOR_ACCENT
+CheckKeyBtn.AutoButtonColor = false
+CheckKeyBtn.Font = Enum.Font.GothamBold
+CheckKeyBtn.Text = "Check Key"
+CheckKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CheckKeyBtn.TextSize = 15
+CheckKeyBtn.Parent = ButtonRow
+
+local CheckKeyCorner = Instance.new("UICorner")
+CheckKeyCorner.CornerRadius = UDim.new(0, 8)
+CheckKeyCorner.Parent = CheckKeyBtn
+
+-- Copy Link Button (RIGHT)
+local CopyLinkBtn = Instance.new("TextButton")
+CopyLinkBtn.Name = "CopyLinkBtn"
+CopyLinkBtn.Size = UDim2.new(0.48, 0, 1, 0)
+CopyLinkBtn.Position = UDim2.new(0.52, 0, 0, 0)
+CopyLinkBtn.BackgroundColor3 = COLOR_INPUT_BG
+CopyLinkBtn.AutoButtonColor = false
+CopyLinkBtn.Font = Enum.Font.GothamBold
+CopyLinkBtn.Text = "Copy Link"
+CopyLinkBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyLinkBtn.TextSize = 15
+CopyLinkBtn.Parent = ButtonRow
+
+local CopyLinkCorner = Instance.new("UICorner")
+CopyLinkCorner.CornerRadius = UDim.new(0, 8)
+CopyLinkCorner.Parent = CopyLinkBtn
+
+local CopyLinkStroke = Instance.new("UIStroke")
+CopyLinkStroke.Color = COLOR_ACCENT
+CopyLinkStroke.Thickness = 1.2
+CopyLinkStroke.Parent = CopyLinkBtn
+
+----------------------------------------------------------------
+-- HOVER / PRESS EFFECTS
+----------------------------------------------------------------
+local function tween(obj, props, time)
+    TweenService:Create(obj, TweenInfo.new(time or 0.15, Enum.EasingStyle.Quad), props):Play()
+end
+
+CheckKeyBtn.MouseEnter:Connect(function()
+    tween(CheckKeyBtn, {BackgroundColor3 = COLOR_ACCENT_2})
+end)
+CheckKeyBtn.MouseLeave:Connect(function()
+    tween(CheckKeyBtn, {BackgroundColor3 = COLOR_ACCENT})
+end)
+
+CopyLinkBtn.MouseEnter:Connect(function()
+    tween(CopyLinkBtn, {BackgroundColor3 = Color3.fromRGB(40, 20, 21)})
+end)
+CopyLinkBtn.MouseLeave:Connect(function()
+    tween(CopyLinkBtn, {BackgroundColor3 = COLOR_INPUT_BG})
+end)
+
+----------------------------------------------------------------
+-- FUNCTIONALITY
+----------------------------------------------------------------
+
+-- Check Key button logic
+CheckKeyBtn.MouseButton1Click:Connect(function()
+    local enteredKey = KeyBox.Text
+
+    local isValid = false
+    for _, validKey in ipairs(VALID_KEYS) do
+        if enteredKey == validKey then
+            isValid = true
+            break
+        end
+    end
+
+    if enteredKey == "" then
+        Status.Text = "Please enter a key first."
+        Status.TextColor3 = Color3.fromRGB(255, 180, 90)
+    elseif isValid then
+        Status.Text = "Key valid! Loading MM2 Hub..."
+        Status.TextColor3 = Color3.fromRGB(120, 255, 140)
+
+        -- ============================================
+        -- PUT YOUR MAIN SCRIPT LOAD CODE HERE
+        -- Example:
+        -- loadstring(game:HttpGet("YOUR_MAIN_SCRIPT_URL"))()
+        -- ============================================
+
+        task.wait(1)
+        ScreenGui:Destroy()
+    else
+        Status.Text = "Invalid key. Try again or get a new one."
+        Status.TextColor3 = Color3.fromRGB(255, 90, 90)
+    end
+end)
+
+-- Copy Link button logic
+CopyLinkBtn.MouseButton1Click:Connect(function()
+    local success = pcall(function()
+        setclipboard(KEY_LINK)
+    end)
+
+    if success then
+        Status.Text = "Link copied to clipboard!"
+        Status.TextColor3 = Color3.fromRGB(120, 255, 140)
+    else
+        Status.Text = "Couldn't copy — clipboard not supported."
+        Status.TextColor3 = Color3.fromRGB(255, 90, 90)
+    end
+end)
+
+----------------------------------------------------------------
+-- DRAGGING SUPPORT
+----------------------------------------------------------------
+local dragging, dragInput, dragStart, startPos
+
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = Main.Position
+
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+TopBar.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        local delta = input.Position - dragStart
+        Main.Position = UDim2.new(
+            startPos.X.Scale, startPos.X.Offset + delta.X,
+            startPos.Y.Scale, startPos.Y.Offset + delta.Y
+        )
+    end
+end)
